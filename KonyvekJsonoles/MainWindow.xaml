@@ -14,5 +14,6 @@
 
         <StackPanel x:Name="stackPanel" Grid.Column="0"></StackPanel>
         <DataGrid x:Name="dataGrid"  Grid.Column="1"></DataGrid>
+        
     </Grid>
 </Window>
