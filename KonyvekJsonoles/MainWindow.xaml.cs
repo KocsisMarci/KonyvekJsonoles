@@ -11,6 +11,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.IO;
 using System.Text.Json;
+using System.Text.Encodings.Web;
 namespace KonyvekJsonoles
 {
     /// <summary>
@@ -94,6 +95,15 @@ namespace KonyvekJsonoles
 
         }
 
+        private void jsonbeIras(object sender, RoutedEventArgs e) {
+            var options = new JsonSerializerOptions {
+                WriteIndented=true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+
+            string fajlba = JsonSerializer.Serialize<List<Konyv>>(konyvtar.konyvek);
+            File.WriteAllText("konyvek.json", fajlba);
+        }    
 
         private void hozzaad(object sender, RoutedEventArgs e) {
             Kiado kiado = new Kiado(kiadoNev.Text, int.Parse(kiadasEv.Text), kiadoOrszag.Text);
@@ -105,6 +115,7 @@ namespace KonyvekJsonoles
             konyvtar.konyvek.Add(konyv);
 
             dataGrid.Items.Refresh();
+            jsonbeIras(sender, e);
 
         }
 
@@ -116,6 +127,8 @@ namespace KonyvekJsonoles
                 konyvtar.konyvek.Remove(torlendo);
 
                 dataGrid.Items.Refresh();
+                jsonbeIras(sender, e);
+
             }
         }
 
