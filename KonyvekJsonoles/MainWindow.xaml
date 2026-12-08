@@ -68,6 +68,8 @@
             <CheckBox x:Name="elkeszultE" Margin="10"></CheckBox>
 
             <Button Content="Hozzáadás" Click="hozzaad" Margin="10"></Button>
+            <Button Content="Módosítás" Click="modosit" Margin="10"></Button>
+
             <Button Content="Törlés" Click="torol" Margin="10"></Button>
         </StackPanel>
         <DataGrid x:Name="dataGrid" SelectionChanged="kivalasztottValtva"  Grid.Column="1"></DataGrid>

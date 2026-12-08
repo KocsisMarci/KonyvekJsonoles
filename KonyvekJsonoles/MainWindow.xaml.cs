@@ -139,6 +139,7 @@ namespace KonyvekJsonoles
 
                 elkeszultE.IsChecked=kivalasztott.elkeszult;
 
+             
             }
         }
 
