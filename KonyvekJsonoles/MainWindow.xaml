@@ -5,15 +5,72 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KonyvekJsonoles"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="1000" Width="800">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Cursor" Value="Hand"></Setter>
+                </Trigger>                
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200"></ColumnDefinition>
             <ColumnDefinition Width="*"></ColumnDefinition>
         </Grid.ColumnDefinitions>
 
-        <StackPanel x:Name="stackPanel" Grid.Column="0"></StackPanel>
-        <DataGrid x:Name="dataGrid"  Grid.Column="1"></DataGrid>
+        <StackPanel x:Name="stackPanel" Grid.Column="0">
+            <Button Content="A könyvek listázása" Margin="10" Click="listazas"></Button>
+
+            <Label Content="Könyv cím"></Label>
+            <TextBox x:Name="cim" Margin="10"></TextBox>
+
+            <Label Content="Könyv szerző(i)"></Label>
+            <TextBox x:Name="szerzo" Margin="10"></TextBox>
+
+
+            <Label Content="Kiadó neve"></Label>
+            <TextBox x:Name="kiadoNev" Margin="10"></TextBox>
+            
+            <Label Content="Kiadási év"></Label>
+            <TextBox x:Name="kiadasEv" Margin="10"></TextBox>
+            
+            <Label Content="Kiadó országa"></Label>
+            <TextBox x:Name="kiadoOrszag" Margin="10"></TextBox>
+
+            <Label Content="Könyv oldalszáma"></Label>
+            <TextBox x:Name="oldalszam" Margin="10"></TextBox>
+            
+            
+            <Label Content="Könyv kategóriái"></Label>
+            <!--
+            <ListBox  x:Name="kategoria">
+                <ListBoxItem Content="Fantasy"></ListBoxItem>
+                <ListBoxItem Content="Kaland"></ListBoxItem>
+                <ListBoxItem Content="Dráma"></ListBoxItem>
+                <ListBoxItem Content="Klasszikus"></ListBoxItem>
+                <ListBoxItem Content="Ifjúsági"></ListBoxItem>
+                <ListBoxItem Content="Szépirodalom"></ListBoxItem>
+                <ListBoxItem Content="Magical Realism"></ListBoxItem>
+                <ListBoxItem Content="Történelmi"></ListBoxItem>
+                <ListBoxItem Content="Filozófiai"></ListBoxItem>
+            </ListBox>
+            -->
+            <TextBox x:Name="kategoria" Margin="10"></TextBox>
+
+            <Label Content="Ár: "></Label>
+            <TextBox x:Name="ar" Margin="10"></TextBox>
+
+            <Label Content="Elkészült"></Label>
+            <CheckBox x:Name="elkeszultE" Margin="10"></CheckBox>
+
+            <Button Content="Hozzáadás" Click="hozzaad" Margin="10"></Button>
+            <Button Content="Törlés" Click="torol" Margin="10"></Button>
+        </StackPanel>
+        <DataGrid x:Name="dataGrid" SelectionChanged="kivalasztottValtva"  Grid.Column="1"></DataGrid>
         
     </Grid>
 </Window>
